@@ -140,11 +140,85 @@ class FMState:
         self.size[frm] -= 1
         self.size[to] += 1
         # Only cells sharing a net with c can change gain.
+        changed = []
         for d in touched:
-            self.gain[d] = self._gain(d)
+            g = self._gain(d)
+            if g != self.gain[d]:
+                changed.append((d, self.gain[d], g))
+                self.gain[d] = g
+        return changed
 
 
-def fm_pass(cells, nets, side, trace=None):
+class GainBuckets:
+    """FM gain-bucket structure, one per side.
+
+    bucket[s][g] is the set of unlocked cells on side s with gain g, and
+    maxg[s] is an upper bound on the highest non-empty gain on side s.
+    Gains lie in [-pmax, +pmax] (pmax = most nets on any one cell), so finding
+    the best cell walks down at most 2*pmax+1 buckets. Within a bucket the
+    smallest name is taken, as the tie-break rule requires.
+    """
+
+    def __init__(self, cells, side, gain, pmax):
+        self.pmax = pmax
+        self.bucket = [{}, {}]
+        self.maxg = [-pmax, -pmax]
+        for c in cells:
+            self.add(c, side[c], gain[c])
+
+    def add(self, c, s, g):
+        self.bucket[s].setdefault(g, set()).add(c)
+        if g > self.maxg[s]:
+            self.maxg[s] = g
+
+    def remove(self, c, s, g):
+        b = self.bucket[s][g]
+        b.discard(c)
+        if not b:
+            del self.bucket[s][g]
+
+    def best(self, s):
+        """Return (gain, cell) of the best unlocked cell on side s, or None."""
+        g = self.maxg[s]
+        while g >= -self.pmax:
+            b = self.bucket[s].get(g)
+            if b:
+                self.maxg[s] = g
+                return g, min(b)
+            g -= 1
+        self.maxg[s] = -self.pmax
+        return None
+
+
+def _pick_scan(st, unlocked, lo, hi):
+    """Plain scan over all unlocked cells: O(n) per move."""
+    pick = None
+    for c in unlocked:
+        s = st.side[c]
+        if st.size[s] - 1 < lo or st.size[1 - s] + 1 > hi:
+            continue
+        if pick is None or st.gain[c] > st.gain[pick] or (
+                st.gain[c] == st.gain[pick] and c < pick):
+            pick = c
+    return pick
+
+
+def _pick_bucket(st, buckets, lo, hi):
+    """Best legal cell from the gain buckets of the sides that may give a cell."""
+    best = None
+    for s in (0, 1):
+        if st.size[s] - 1 < lo or st.size[1 - s] + 1 > hi:
+            continue
+        cand = buckets.best(s)
+        if cand is None:
+            continue
+        g, c = cand
+        if best is None or g > best[0] or (g == best[0] and c < best[1]):
+            best = (g, c)
+    return None if best is None else best[1]
+
+
+def fm_pass(cells, nets, side, trace=None, use_buckets=True):
     """Run one FM pass from `side`. Return (new side dict, cut).
 
     Picks the unlocked cell with the highest gain whose move keeps both sides
@@ -152,28 +226,37 @@ def fm_pass(cells, nets, side, trace=None):
     unlocked cell can move. Then keeps the prefix of moves with the smallest
     cut (shortest prefix on a tie). If `trace` is a list, the cut after every
     move is appended to it (trace[0] is the starting cut).
+    use_buckets=False selects the plain O(n) scan instead of gain buckets.
     """
     st = FMState(cells, nets, side)
     lo, hi = balance_range(len(cells))
     unlocked = set(cells)
+    buckets = None
+    if use_buckets:
+        pmax = max((len(v) for v in st.nets_of.values()), default=0)
+        buckets = GainBuckets(cells, st.side, st.gain, pmax)
     moves = []
     best_cut, best_len = st.cut, 0
     if trace is not None:
         trace.append(st.cut)
 
     while True:
-        pick = None
-        for c in unlocked:
-            s = st.side[c]
-            if st.size[s] - 1 < lo or st.size[1 - s] + 1 > hi:
-                continue
-            if pick is None or st.gain[c] > st.gain[pick] or (
-                    st.gain[c] == st.gain[pick] and c < pick):
-                pick = c
+        if buckets is None:
+            pick = _pick_scan(st, unlocked, lo, hi)
+        else:
+            pick = _pick_bucket(st, buckets, lo, hi)
         if pick is None:
             break
-        st.move(pick)
+        if buckets is not None:
+            buckets.remove(pick, st.side[pick], st.gain[pick])
+        changed = st.move(pick)
         unlocked.discard(pick)
+        if buckets is not None:
+            for d, old, new in changed:
+                if d in unlocked:
+                    s = st.side[d]
+                    buckets.remove(d, s, old)
+                    buckets.add(d, s, new)
         moves.append(pick)
         if trace is not None:
             trace.append(st.cut)
@@ -195,13 +278,13 @@ def random_balanced(cells, rng):
     return {c: (0 if i < half else 1) for i, c in enumerate(order)}
 
 
-def fm_run(cells, nets, side, history=None):
+def fm_run(cells, nets, side, history=None, use_buckets=True):
     """Repeat passes until the cut stops improving."""
     cut = cut_size(side, nets)
     if history is not None:
         history.append(cut)
     while True:
-        new_side, new_cut = fm_pass(cells, nets, side)
+        new_side, new_cut = fm_pass(cells, nets, side, use_buckets=use_buckets)
         if new_cut >= cut:
             return side, cut
         side, cut = new_side, new_cut
