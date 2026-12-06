@@ -1,0 +1,14 @@
+# Full partitioner, no initial partition.  12 cells, band [4, 8].
+.cells u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12
+.net a u01 u02 u03
+.net b u02 u03 u04
+.net c u01 u04
+.net d u05 u06 u07
+.net e u06 u07 u08
+.net f u05 u08
+.net g u09 u10 u11
+.net h u10 u11 u12
+.net i u09 u12
+.net j u04 u05
+.net k u08 u09 u12
+.net l u03 u10

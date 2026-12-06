@@ -1,0 +1,17 @@
+# Hidden full partitioner: 16 cells, band [6, 10], several 3- and 4-pin nets.
+.cells v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16
+.net a v01 v02 v03
+.net b v02 v03 v04 v05
+.net c v01 v05
+.net d v04 v06 v07
+.net e v06 v07 v08
+.net f v03 v08
+.net g v09 v10 v11
+.net h v10 v11 v12 v13
+.net i v09 v13
+.net j v12 v14 v15
+.net k v14 v15 v16
+.net l v11 v16
+.net m v08 v09 v16
+.net n v01 v12
+.net o v05 v13 v14

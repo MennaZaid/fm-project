@@ -1,0 +1,10 @@
+# One FM pass from .init.  8 cells, balance band [3, 5].
+.cells a b c d e f g h
+.net n1 a b c
+.net n2 c d
+.net n3 d e f
+.net n4 f g
+.net n5 g h a
+.net n6 b e
+.net n7 c h
+.init a c e g

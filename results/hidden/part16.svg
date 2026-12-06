@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="346" viewBox="0 0 472 346" font-family="sans-serif">
+<rect x="0" y="0" width="472" height="346" fill="white"/>
+<text x="236.0" y="40" text-anchor="middle" font-size="18" font-weight="bold">FM bipartition: cut = 3, |PART0| = 8, |PART1| = 8</text>
+<rect x="40" y="100" width="156" height="156" fill="#e3efff" stroke="#555" rx="8"/>
+<text x="118.0" y="92" text-anchor="middle" font-size="14">PART0</text>
+<rect x="276" y="100" width="156" height="156" fill="#fff1dc" stroke="#555" rx="8"/>
+<text x="354.0" y="92" text-anchor="middle" font-size="14">PART1</text>
+<line x1="118.0" y1="126.0" x2="66.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="118.0" y1="126.0" x2="118.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="118.0" y1="126.0" x2="170.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="118.0" cy="126.0" r="3" fill="#999"><title>a</title></circle>
+<line x1="118.0" y1="152.0" x2="118.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="118.0" y1="152.0" x2="170.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="118.0" y1="152.0" x2="66.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="118.0" y1="152.0" x2="118.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="118.0" cy="152.0" r="3" fill="#999"><title>b</title></circle>
+<line x1="92.0" y1="152.0" x2="66.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="92.0" y1="152.0" x2="118.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="92.0" cy="152.0" r="3" fill="#999"><title>c</title></circle>
+<line x1="100.7" y1="195.3" x2="66.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="100.7" y1="195.3" x2="170.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="100.7" y1="195.3" x2="66.0" y2="230.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="100.7" cy="195.3" r="3" fill="#999"><title>d</title></circle>
+<line x1="118.0" y1="212.7" x2="170.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="118.0" y1="212.7" x2="66.0" y2="230.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="118.0" y1="212.7" x2="118.0" y2="230.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="118.0" cy="212.7" r="3" fill="#999"><title>e</title></circle>
+<line x1="144.0" y1="178.0" x2="170.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="144.0" y1="178.0" x2="118.0" y2="230.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="144.0" cy="178.0" r="3" fill="#999"><title>f</title></circle>
+<line x1="354.0" y1="126.0" x2="302.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="354.0" y1="126.0" x2="354.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="354.0" y1="126.0" x2="406.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="354.0" cy="126.0" r="3" fill="#999"><title>g</title></circle>
+<line x1="354.0" y1="152.0" x2="354.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="354.0" y1="152.0" x2="406.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="354.0" y1="152.0" x2="302.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="354.0" y1="152.0" x2="354.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="354.0" cy="152.0" r="3" fill="#999"><title>h</title></circle>
+<line x1="328.0" y1="152.0" x2="302.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="328.0" y1="152.0" x2="354.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="328.0" cy="152.0" r="3" fill="#999"><title>i</title></circle>
+<line x1="336.7" y1="195.3" x2="302.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="336.7" y1="195.3" x2="406.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="336.7" y1="195.3" x2="302.0" y2="230.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="336.7" cy="195.3" r="3" fill="#999"><title>j</title></circle>
+<line x1="354.0" y1="212.7" x2="406.0" y2="178.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="354.0" y1="212.7" x2="302.0" y2="230.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="354.0" y1="212.7" x2="354.0" y2="230.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="354.0" cy="212.7" r="3" fill="#999"><title>k</title></circle>
+<line x1="380.0" y1="178.0" x2="406.0" y2="126.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<line x1="380.0" y1="178.0" x2="354.0" y2="230.0" stroke="#999" stroke-width="1" opacity="0.8"/>
+<circle cx="380.0" cy="178.0" r="3" fill="#999"><title>l</title></circle>
+<line x1="258.0" y1="195.3" x2="118.0" y2="230.0" stroke="#d62728" stroke-width="2.2" opacity="0.8"/>
+<line x1="258.0" y1="195.3" x2="302.0" y2="126.0" stroke="#d62728" stroke-width="2.2" opacity="0.8"/>
+<line x1="258.0" y1="195.3" x2="354.0" y2="230.0" stroke="#d62728" stroke-width="2.2" opacity="0.8"/>
+<circle cx="258.0" cy="195.3" r="3" fill="#d62728"><title>m</title></circle>
+<line x1="184.0" y1="152.0" x2="66.0" y2="126.0" stroke="#d62728" stroke-width="2.2" opacity="0.8"/>
+<line x1="184.0" y1="152.0" x2="302.0" y2="178.0" stroke="#d62728" stroke-width="2.2" opacity="0.8"/>
+<circle cx="184.0" cy="152.0" r="3" fill="#d62728"><title>n</title></circle>
+<line x1="292.7" y1="178.0" x2="118.0" y2="178.0" stroke="#d62728" stroke-width="2.2" opacity="0.8"/>
+<line x1="292.7" y1="178.0" x2="354.0" y2="178.0" stroke="#d62728" stroke-width="2.2" opacity="0.8"/>
+<line x1="292.7" y1="178.0" x2="406.0" y2="178.0" stroke="#d62728" stroke-width="2.2" opacity="0.8"/>
+<circle cx="292.7" cy="178.0" r="3" fill="#d62728"><title>o</title></circle>
+<circle cx="66.0" cy="126.0" r="14" fill="white" stroke="#222"/>
+<text x="66.0" y="130.0" text-anchor="middle" font-size="10">v01</text>
+<circle cx="118.0" cy="126.0" r="14" fill="white" stroke="#222"/>
+<text x="118.0" y="130.0" text-anchor="middle" font-size="10">v02</text>
+<circle cx="170.0" cy="126.0" r="14" fill="white" stroke="#222"/>
+<text x="170.0" y="130.0" text-anchor="middle" font-size="10">v03</text>
+<circle cx="66.0" cy="178.0" r="14" fill="white" stroke="#222"/>
+<text x="66.0" y="182.0" text-anchor="middle" font-size="10">v04</text>
+<circle cx="118.0" cy="178.0" r="14" fill="white" stroke="#222"/>
+<text x="118.0" y="182.0" text-anchor="middle" font-size="10">v05</text>
+<circle cx="170.0" cy="178.0" r="14" fill="white" stroke="#222"/>
+<text x="170.0" y="182.0" text-anchor="middle" font-size="10">v06</text>
+<circle cx="66.0" cy="230.0" r="14" fill="white" stroke="#222"/>
+<text x="66.0" y="234.0" text-anchor="middle" font-size="10">v07</text>
+<circle cx="118.0" cy="230.0" r="14" fill="white" stroke="#222"/>
+<text x="118.0" y="234.0" text-anchor="middle" font-size="10">v08</text>
+<circle cx="302.0" cy="126.0" r="14" fill="white" stroke="#222"/>
+<text x="302.0" y="130.0" text-anchor="middle" font-size="10">v09</text>
+<circle cx="354.0" cy="126.0" r="14" fill="white" stroke="#222"/>
+<text x="354.0" y="130.0" text-anchor="middle" font-size="10">v10</text>
+<circle cx="406.0" cy="126.0" r="14" fill="white" stroke="#222"/>
+<text x="406.0" y="130.0" text-anchor="middle" font-size="10">v11</text>
+<circle cx="302.0" cy="178.0" r="14" fill="white" stroke="#222"/>
+<text x="302.0" y="182.0" text-anchor="middle" font-size="10">v12</text>
+<circle cx="354.0" cy="178.0" r="14" fill="white" stroke="#222"/>
+<text x="354.0" y="182.0" text-anchor="middle" font-size="10">v13</text>
+<circle cx="406.0" cy="178.0" r="14" fill="white" stroke="#222"/>
+<text x="406.0" y="182.0" text-anchor="middle" font-size="10">v14</text>
+<circle cx="302.0" cy="230.0" r="14" fill="white" stroke="#222"/>
+<text x="302.0" y="234.0" text-anchor="middle" font-size="10">v15</text>
+<circle cx="354.0" cy="230.0" r="14" fill="white" stroke="#222"/>
+<text x="354.0" y="234.0" text-anchor="middle" font-size="10">v16</text>
+<line x1="40" y1="306" x2="70" y2="306" stroke="#d62728" stroke-width="2.2"/>
+<text x="76" y="310" font-size="12">cut net</text>
+<line x1="150" y1="306" x2="180" y2="306" stroke="#999"/>
+<text x="186" y="310" font-size="12">uncut net (star from net centre)</text>
+<circle cx="420" cy="306" r="7" fill="white" stroke="#222"/>
+<text x="432" y="310" font-size="12">cell</text>
+</svg>
